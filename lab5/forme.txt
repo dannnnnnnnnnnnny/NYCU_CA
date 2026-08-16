@@ -1,0 +1,61 @@
+make clean
+make DESIGN=Icache
+
+// 跑單一測試模擬會產生 riscv-??.vcd 於 test/build/vmh 目錄下
+./riscvbc-sim +exe=../tests/build/vmh/riscv-??.vmh +vcd=1 
+
+// 開波型
+gtkwave ../tests/build/vmh/riscv-??.vcd
+
+
+---
+ssh 連進筆電 WSL 要看波型時：
+
+    如果沒有下載 VcXsrv：https://sourceforge.net/projects/vcxsrv/ 安裝時全部用預設即可
+
+    開啟 XLaunch (安裝完 VcXsrv 後桌面上會有捷徑)
+        * Step 1. "Multiple windows"，Display number 留 0。
+        * Step 2. "Start no client"
+        * Step 3. 勾選「Disable access control」
+        * Step 4. 點擊完成 
+
+    在 ssh 連進筆電 WSL 的終端執行：
+        * export DISPLAY=100.72.14.109:0.0
+        * export LIBGL_ALWAYS_INDIRECT=1
+        * export GDK_BACKEND=x11
+        
+    之後就能順利開啟波型了
+
+
+--------------------------------------------------------------------
+2KB, direct-mapped, write-allocate cache with 64-byte blocks
+--------------------------------------------------------------------
+
+2 KB / 64 B = 32 blocks in data cache
+
+block offset：log(64) = 6-bit
+
+index：log(32) = 5-bit
+
+tag：32 - (6 + 5) = 21-bit
+
+--------------------------------------------------------------------
+4KB, 2-way set associative, write-allocate cache with 64-byte blocks
+--------------------------------------------------------------------
+
+4 KB / 64 B = 64 blocks in data cache
+
+64 / 2 = 32 sets in data cache
+
+
+block offset：log(64) = 6-bit
+
+index：log(32) = 5-bit
+
+tag：32 - (6 + 5) = 21-bit
+
+--------------------------------------------------------------------
+
+
+
+
