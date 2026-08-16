@@ -1,0 +1,26 @@
+# Build directories
+build/
+**/build/
+
+# Simulation and waveform outputs
+*.vcd
+*.gtkw
+*.out
+*.dump
+*.vmh
+
+# Compiled objects and generated dependency files
+*.o
+*.d
+*.a
+
+# Autotools/configure outputs
+config.log
+config.status
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Windows alternate data stream metadata
+*:Zone.Identifier
